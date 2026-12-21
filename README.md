@@ -1,15 +1,16 @@
-# -TRAFFIC-LIGHT-CONTROLLER
-| Current State |Next State Condition |Output|
-S0 (Red)           S1                  Red ON
-S1 (Yellow)        S2                  Yellow ON
-S2 ( Green)        S0                  Green ON  
+## 1. FSM Type
+- **Choice**: Moore Machine.
+- **Why**: Outputs (traffic lights) change only based on the active state, which prevents glitches on the road signals.
 
-#Timing Table 
-consider 5 cycle for each light
- Clock Cycle        Current State      Red    Yellow    Green
- 0-4                  S0                1        0        0
- 5-9                  S1                0        1        0
- 10-14                S2                0        0       1
- 15-19                S0                1        0        0
- 20-24                S1                0        1        0
- 25-29                S2                0         0        1
+## 2. State Diagram
+[S_MAIN_GREEN] ---> (Timer expired) ---> [S_MAIN_YELLOW]
+      ^                                      |
+      |                               (Timer expired)
+      |                                      v
+[S_SIDE_YELLOW] <--- (Timer expired) <--- [S_SIDE_GREEN]
+
+## 3. Two-Road State Table
+- **S_MAIN_GREEN**: Main = Green, Side = Red
+- **S_MAIN_YELLOW**: Main = Yellow, Side = Red
+- **S_SIDE_GREEN**: Main = Red, Side = Green
+- **S_SIDE_YELLOW**: Main = Red, Side = Yellow
